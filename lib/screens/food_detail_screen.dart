@@ -139,6 +139,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
     final double carbs = _calculateValue(_originalCarbs, _originalServingAmount, currentAmount);
     final double fat = _calculateValue(_originalFat, _originalServingAmount, currentAmount);
     final double servingAmount = currentAmount; // Sử dụng số gram hiện tại
+    final String? recipe = (_foodData?['recipe'] as String?)?.trim();
 
             Color headerColor = Colors.primaries[widget.foodId % Colors.primaries.length].shade50;
             Color accentColor = Colors.primaries[widget.foodId % Colors.primaries.length];
@@ -315,6 +316,47 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                         ),
 
                         SizedBox(height: 24),
+
+                        // Recipe section (if available)
+                        if (recipe != null && recipe.isNotEmpty) ...[
+                          Card(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            elevation: 2,
+                            child: Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: const [
+                                      Icon(Icons.menu_book, color: Colors.deepOrange),
+                                      SizedBox(width: 8),
+                                      Text(
+                                        "Công thức",
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    recipe,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      height: 1.5,
+                                      color: Colors.black87,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 24),
+                        ],
 
                         // Modified section for entering actual amount (without meal selection)
                         Card(

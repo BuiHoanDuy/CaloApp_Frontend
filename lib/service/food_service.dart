@@ -385,6 +385,7 @@ class FoodService {
           "fiber": safeParseDouble(nutrition["fiber"], 0.0),
           "servingAmount": quantity,
           "servingSize": "${quantity.toStringAsFixed(0)}$unit",
+          "recipe": entry["recipe"], // Thêm công thức nếu có
           "confidenceScore": safeParseDouble(entry["score"], 0.0),
           "weight_g": quantity,
           "unit": unit,

@@ -10,7 +10,7 @@ class ChatScreen extends StatefulWidget {
   _ChatScreenState createState() => _ChatScreenState();
 }
 
-class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
+class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _textController = TextEditingController();
   final List<ChatMessage> _messages = [];
   final ChatGeminiService _chatService = ChatGeminiService();
@@ -44,15 +44,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (!_scrollController.hasClients) return;
       final target = _scrollController.position.maxScrollExtent;
-      if (animated) {
-        _scrollController.animateTo(
-          target,
-          duration: Duration(milliseconds: 350),
-          curve: Curves.easeOut,
-        );
-      } else {
-        _scrollController.jumpTo(target);
-      }
+      _scrollController.jumpTo(target);
     });
   }
 
@@ -444,19 +436,8 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildMessageWithAnimation(ChatMessage message, int index) {
-    return SlideTransition(
-      position: Tween<Offset>(
-        begin: Offset(message.isUser ? 1 : -1, 0),
-        end: Offset.zero,
-      ).animate(CurvedAnimation(
-        parent: AnimationController(
-          vsync: this,
-          duration: Duration(milliseconds: 300),
-        )..forward(),
-        curve: Curves.easeOutQuad,
-      )),
-      child: message,
-    );
+    // Trả về trực tiếp không animation để lướt chat mượt hơn
+    return message;
   }
 
   void _showOptionsMenu() {

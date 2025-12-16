@@ -17,7 +17,7 @@ class ApiConfig {
   // Iphone
   //String get baseUrl => "http://192.168.1.21:8080";
 
-  String ip = "10.254.174.122";
+  String ip = "192.168.1.4";
   String get baseUrl => "http://$ip:8080";
 
   //String get baseUrl => "http://192.168.100.127:8080";
